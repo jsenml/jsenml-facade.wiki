@@ -44,6 +44,8 @@ module io.github.jsenml.json.mylib {
 *   Follow the decoding rules of the representation for unknown fields and mandatory extensions, see
     [Representations](./Representations) and the extensions of the model.
 *   Throw `SenmlCodecException` for malformed input and I/O failures.
+*   Implement every method of the codec. JSON bytes and streams are UTF-8; prefer reading and writing them directly,
+    without an intermediate `String`.
 *   Offer a constructor taking the library's own configured instance (e.g. a mapper) without modifying it.
 
 ## Contract tests

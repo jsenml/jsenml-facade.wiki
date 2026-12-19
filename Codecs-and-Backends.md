@@ -7,8 +7,12 @@ implement the codecs on top of a serialization library and are discovered with `
 
 Static methods for the common cases, using the default codec of the representation:
 
-*   **JSON** (`jsenml-json`, `SenmlJson`): `toJson(pack)`, `toJsonBytes(pack)`, `fromJson(String)`, `fromJson(byte[])`.
-*   **CBOR** (`jsenml-cbor`, `SenmlCbor`): `toCbor(pack)`, `fromCbor(byte[])`.
+*   **JSON** (`jsenml-json`, `SenmlJson`): `toJson(pack)`, `toJson(pack, OutputStream)`, `toJsonBytes(pack)`,
+    `fromJson(String)`, `fromJson(byte[])`, `fromJson(InputStream)`.
+*   **CBOR** (`jsenml-cbor`, `SenmlCbor`): `toCbor(pack)`, `toCbor(pack, OutputStream)`, `fromCbor(byte[])`,
+    `fromCbor(InputStream)`.
+
+JSON streams are UTF-8.
 
 If no backend of the representation is on the classpath, they throw `SenmlException` naming the modules to add.
 Encoding and decoding failures throw `SenmlCodecException`.
@@ -18,8 +22,8 @@ Encoding and decoding failures throw `SenmlCodecException`.
 `SenmlJson.jsonCodec()` and `SenmlCbor.cborCodec()` return the default codec, for streams and
 repeated use. Codecs are thread-safe; keep one and reuse it.
 
-*   `SenmlJsonCodec`: `encode(pack)` to `String`, `encode(pack, Writer)`, `encodeToBytes(pack)`,
-    `decode(String)`, `decode(Reader)`, `decode(byte[])`.
+*   `SenmlJsonCodec`: `encode(pack)` to `String`, `encode(pack, Writer)`, `encode(pack, OutputStream)`,
+    `encodeToBytes(pack)`, `decode(String)`, `decode(Reader)`, `decode(InputStream)`, `decode(byte[])`.
 *   `SenmlCborCodec`: `encode(pack)` to `byte[]`, `encode(pack, OutputStream)`, `decode(byte[])`, `decode(InputStream)`.
 
 ```java
