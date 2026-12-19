@@ -1,7 +1,7 @@
 # 1. No XML and EXI representations
 
 - Status: accepted
-- Date: 2026-11-06
+- Date: 2026-12-19
 
 ## Context
 
